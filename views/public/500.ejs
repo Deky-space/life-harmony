@@ -1,0 +1,13 @@
+﻿<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="container" style="text-align:center; max-width:720px;">
+    <span class="section-label">500</span>
+    <h1>Nastala neocekavana chyba</h1>
+    <p>Zkuste prosim akci zopakovat pozdeji.</p>
+    <% if (errorMessage) { %><p><small><%= errorMessage %></small></p><% } %>
+    <a href="/" class="btn btn-primary">Zpet na uvod</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

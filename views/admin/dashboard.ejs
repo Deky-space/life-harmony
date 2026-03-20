@@ -1,0 +1,19 @@
+﻿<%- include('../partials/admin-header', { pageTitle: 'Dashboard | Admin' }) %>
+
+<section class="admin-container admin-section">
+  <h1>Dashboard</h1>
+  <p>Prihlasena: <strong><%= currentUser.email %></strong></p>
+
+  <% if (flash && flash.message) { %>
+    <p class="<%= flash.type === 'error' ? 'admin-error' : 'admin-success' %>"><%= flash.message %></p>
+  <% } %>
+
+  <div class="admin-actions">
+    <a href="/admin/posts" class="admin-btn">Sprava clanku</a>
+    <a href="/admin/posts/new" class="admin-btn admin-btn-primary">Novy clanek</a>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

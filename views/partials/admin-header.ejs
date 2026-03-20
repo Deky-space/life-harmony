@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Admin | Life Harmony' %></title>
+  <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+<header class="admin-header">
+  <div class="admin-container admin-header-inner">
+    <a href="/admin/dashboard" class="admin-logo">Life Harmony Admin</a>
+    <% if (currentUser) { %>
+      <nav class="admin-nav">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/posts">Clanky</a>
+        <form action="/admin/logout" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="admin-logout-btn">Odhlasit</button>
+        </form>
+      </nav>
+    <% } %>
+  </div>
+</header>
+<main class="admin-main">

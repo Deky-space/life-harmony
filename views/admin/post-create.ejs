@@ -1,0 +1,45 @@
+﻿<%- include('../partials/admin-header', { pageTitle: 'Novy clanek | Admin' }) %>
+
+<section class="admin-container admin-section">
+  <h1>Novy clanek</h1>
+
+  <% if (flash && flash.message) { %>
+    <p class="<%= flash.type === 'error' ? 'admin-error' : 'admin-success' %>"><%= flash.message %></p>
+  <% } %>
+
+  <% if (errors && errors.length) { %>
+    <div class="admin-error">
+      <strong>Opravte prosim nasledujici chyby:</strong>
+      <ul>
+        <% errors.forEach(error => { %><li><%= error %></li><% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/admin/posts" method="POST" enctype="multipart/form-data" class="admin-form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label for="title">Nazev</label>
+    <input id="title" type="text" name="title" value="<%= formData?.title || '' %>" required>
+
+    <label for="excerpt">Perex</label>
+    <textarea id="excerpt" name="excerpt" rows="3"><%= formData?.excerpt || '' %></textarea>
+
+    <label for="content">Obsah</label>
+    <textarea id="content" name="content" rows="12" required><%= formData?.content || '' %></textarea>
+
+    <label for="coverImage">Titulni obrazek</label>
+    <input id="coverImage" type="file" name="coverImage" accept="image/jpeg,image/png,image/webp,image/gif">
+
+    <label class="admin-checkbox">
+      <input type="checkbox" name="isPublished" <%= formData?.isPublished ? 'checked' : '' %>>
+      Publikovat hned
+    </label>
+
+    <button type="submit">Ulozit clanek</button>
+  </form>
+</section>
+
+</main>
+</body>
+</html>

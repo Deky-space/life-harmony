@@ -1,0 +1,40 @@
+﻿<%- include('../partials/header') %>
+
+<section class="page-hero page-hero-blog">
+  <div class="container">
+    <span class="section-label">Blog</span>
+    <h1>Blog o harmonii domova a ženském restartu</h1>
+    <p>Praktické inspirace pro ženy 50+: koučink, Feng Shui, vědomé zpomalení a nový životní rytmus v lehkosti.</p>
+  </div>
+</section>
+
+<section class="section blog-listing">
+  <div class="container">
+    <% if (posts.length) { %>
+      <div class="posts-grid">
+        <% posts.forEach(post => { %>
+          <article class="post-card post-card-listing">
+            <% if (post.cover_image) { %>
+              <img src="<%= post.cover_image %>" alt="<%= post.title %>">
+            <% } else { %>
+              <div class="post-image-fallback">Life Harmony Journal</div>
+            <% } %>
+            <div class="post-card-content">
+              <h2><a href="/blog/<%= post.slug %>"><%= post.title %></a></h2>
+              <p><%= (post.excerpt || '').slice(0, 220) %><%= (post.excerpt || '').length > 220 ? '…' : '' %></p>
+              <a href="/blog/<%= post.slug %>" class="text-link">Číst celý článek</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h3>Zatím nejsou publikované žádné články</h3>
+        <p>Nový obsah právě připravuji. Brzy tu najdete další jemnou inspiraci pro harmonický život.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
+

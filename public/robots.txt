@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+# TODO: Doplňte finální produkční doménu pro sitemap
+# Sitemap: https://example.com/sitemap.xml

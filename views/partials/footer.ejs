@@ -1,0 +1,75 @@
+﻿</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="site-logo">Life Harmony</div>
+      <p class="footer-text">Koučink, Feng Shui a restart života pro ženy 50+.</p>
+    </div>
+    <div class="footer-copy">© 2026 Life Harmony</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.main-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('is-open');
+      document.body.classList.toggle('menu-open');
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+      });
+    });
+  })();
+
+  (function () {
+    var cards = document.querySelectorAll('.section-long .content-card');
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      var maxHeight = window.innerWidth < 900 ? 240 : 280;
+
+      var content = document.createElement('div');
+      content.className = 'read-more-content';
+
+      while (card.firstChild) {
+        content.appendChild(card.firstChild);
+      }
+
+      card.appendChild(content);
+
+      if (content.scrollHeight <= maxHeight + 12) return;
+
+      content.classList.add('is-collapsed');
+      content.style.setProperty('--collapsed-max', maxHeight + 'px');
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'read-more-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Číst dále';
+
+      btn.addEventListener('click', function () {
+        var expanded = content.classList.toggle('is-expanded');
+        content.classList.toggle('is-collapsed', !expanded);
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.textContent = expanded ? 'Zobrazit méně' : 'Číst dále';
+      });
+
+      card.classList.add('has-readmore');
+      card.appendChild(btn);
+    });
+  })();
+</script>
+</body>
+</html>
+

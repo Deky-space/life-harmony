@@ -1,0 +1,33 @@
+﻿<%- include('../partials/header') %>
+
+<section class="page-hero page-hero-detail">
+  <div class="container">
+    <a href="/blog" class="text-link">← Zpět na blog</a>
+    <h1><%= post.title %></h1>
+    <% if (post.excerpt) { %>
+      <p><%= post.excerpt %></p>
+    <% } %>
+  </div>
+</section>
+
+<article class="section blog-article">
+  <div class="container blog-article-inner">
+    <% if (post.cover_image) { %>
+      <img src="<%= post.cover_image %>" alt="<%= post.title %>" class="blog-cover-image">
+    <% } %>
+
+    <div class="post-content"><%- post.content %></div>
+
+    <aside class="soft-cta blog-soft-cta">
+      <p>Chcete podobné změny i ve svém životě a domově? Napište mi a společně najdeme vaši cestu.</p>
+      <a href="/#contact" class="btn btn-outline">Domluvit konzultaci</a>
+    </aside>
+
+    <div class="blog-article-footer">
+      <a href="/blog" class="btn btn-outline">Další články</a>
+    </div>
+  </div>
+</article>
+
+<%- include('../partials/footer') %>
+

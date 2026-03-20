@@ -1,0 +1,49 @@
+﻿<%- include('../partials/admin-header', { pageTitle: 'Clanky | Admin' }) %>
+
+<section class="admin-container admin-section">
+  <div class="admin-section-header">
+    <h1>Clanky</h1>
+    <a href="/admin/posts/new" class="admin-btn admin-btn-primary">Novy clanek</a>
+  </div>
+
+  <% if (flash && flash.message) { %>
+    <p class="<%= flash.type === 'error' ? 'admin-error' : 'admin-success' %>"><%= flash.message %></p>
+  <% } %>
+
+  <% if (posts.length) { %>
+    <div class="admin-posts-table-wrap">
+      <table class="admin-posts-table">
+        <thead>
+          <tr>
+            <th>Nazev</th>
+            <th>Slug</th>
+            <th>Publikovano</th>
+            <th>Akce</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% posts.forEach(post => { %>
+            <tr>
+              <td><%= post.title %></td>
+              <td><%= post.slug %></td>
+              <td><%= post.is_published ? 'Ano' : 'Ne' %></td>
+              <td>
+                <a href="/admin/posts/<%= post.id %>/edit">Upravit</a>
+                <form action="/admin/posts/<%= post.id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('Opravdu chcete clanek smazat?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit">Smazat</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p>Zatim nejsou vytvorene zadne clanky.</p>
+  <% } %>
+</section>
+
+</main>
+</body>
+</html>

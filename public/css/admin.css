@@ -1,0 +1,148 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  color: #1f2b46;
+}
+
+.admin-container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.admin-header {
+  background: #fff;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.admin-header-inner {
+  min-height: 74px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-main {
+  padding: 40px 0;
+}
+
+.admin-section,
+.admin-login-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.admin-login-wrap {
+  min-height: calc(100vh - 74px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.admin-form {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form button {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d8dfe8;
+  font: inherit;
+}
+
+.admin-form button,
+.admin-btn,
+.admin-btn-primary,
+.admin-logout-btn {
+  background: #d1a03f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.admin-btn {
+  background: #253d66;
+}
+
+.admin-btn-primary {
+  background: #d1a03f;
+}
+
+.admin-actions,
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-posts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-posts-table th,
+.admin-posts-table td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-checkbox input {
+  width: auto;
+}
+
+.admin-error {
+  color: #b42318;
+  background: #fee4e2;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.admin-post-preview-image {
+  max-width: 240px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+
+.admin-success {
+  color: #05603a;
+  background: #d1fadf;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.admin-error ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}

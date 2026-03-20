@@ -1,0 +1,27 @@
+﻿<%- include('../partials/admin-header', { pageTitle: 'Prihlaseni | Admin' }) %>
+
+<section class="admin-login-wrap">
+  <div class="admin-login-card">
+    <h1>Prihlaseni</h1>
+
+    <% if (error) { %>
+      <p class="admin-error"><%= error %></p>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="admin-form" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" value="<%= formData?.email || '' %>" required autocomplete="username">
+
+      <label for="password">Heslo</label>
+      <input id="password" type="password" name="password" required autocomplete="current-password">
+
+      <button type="submit">Prihlasit se</button>
+    </form>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
