@@ -1,0 +1,46 @@
+﻿<section class="contact section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="section-label"><%= typeof contactLabel !== 'undefined' ? contactLabel : 'Kontakt' %></span>
+      <h2><%= typeof contactTitle !== 'undefined' ? contactTitle : 'Pojďme začít společně' %></h2>
+      <p><%= typeof contactText !== 'undefined' ? contactText : 'Máte zájem o konzultaci nebo se chcete přihlásit na workshop? Napište mi a společně najdeme první krok, který bude dávat smysl právě vám.' %></p>
+
+      <div class="contact-cards">
+        <article><h3>Email</h3><a href="mailto:meetinka@gmail.com">meetinka@gmail.com</a></article>
+        <article><h3>Telefon</h3><a href="tel:+420602556479">+420 602 556 479</a></article>
+        <article><h3>Místo</h3><p>Praha, Česká republika</p></article>
+        <article><h3>Konzultace</h3><p>Po-Pá, 9:00 - 18:00</p></article>
+      </div>
+
+      <aside class="contact-cta">
+        <h3><%= typeof contactCtaTitle !== 'undefined' ? contactCtaTitle : 'Připravená na první krok?' %></h3>
+        <p><%= typeof contactCtaText !== 'undefined' ? contactCtaText : 'Ozvěte se mi a domluvíme si úvodní konzultaci, ve které si ujasníme, co právě potřebujete a jakou cestu spolupráce zvolit.' %></p>
+        <a href="mailto:meetinka@gmail.com" class="btn btn-primary"><%= typeof contactButtonText !== 'undefined' ? contactButtonText : 'Napsat Dáše' %></a>
+      </aside>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h3>Napište mi</h3>
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Jméno</label>
+        <input id="name" name="name" type="text" placeholder="Vaše jméno">
+
+        <div class="form-row">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="vas@email.cz">
+          </div>
+          <div>
+            <label for="phone">Telefon</label>
+            <input id="phone" name="phone" type="tel" placeholder="+420">
+          </div>
+        </div>
+
+        <label for="message">Zpráva</label>
+        <textarea id="message" name="message" rows="6" placeholder="S čím vám mohu pomoci? Co právě řešíte?"></textarea>
+
+        <button type="submit" class="btn btn-primary full-width">Odeslat zprávu</button>
+      </form>
+    </div>
+  </div>
+</section>

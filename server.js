@@ -13,6 +13,8 @@ const { attachCsrfToken, requireCsrfToken } = require('./src/middlewares/csrfMid
 const publicRoutes = require('./src/routes/publicRoutes');
 const adminAuthRoutes = require('./src/routes/adminAuthRoutes');
 const adminPostRoutes = require('./src/routes/adminPostRoutes');
+const postService = require('./src/services/postService');
+const { getSiteOrigin, buildAbsoluteUrl, escapeXml } = require('./src/utils/seo');
 
 if (env.isProduction && !env.sessionSecret) {
   throw new Error('SESSION_SECRET musi byt nastaven v production.');
@@ -20,13 +22,61 @@ if (env.isProduction && !env.sessionSecret) {
 
 ensureDb();
 fs.mkdirSync(env.uploadDir, { recursive: true });
-
-if (env.isProduction) {
-  fs.mkdirSync(env.sessionFileDir, { recursive: true });
-}
+fs.mkdirSync(env.sessionFileDir, { recursive: true });
 
 const app = express();
 const bundledUploadsDir = path.join(__dirname, 'public', 'uploads');
+const staticSitemapEntries = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/koucink', changefreq: 'monthly', priority: '0.8' },
+  { path: '/feng-shui', changefreq: 'monthly', priority: '0.8' },
+  { path: '/blog', changefreq: 'weekly', priority: '0.9' },
+];
+
+function formatSitemapDate(value) {
+  if (!value) return '';
+
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return '';
+
+  return parsed.toISOString().slice(0, 10);
+}
+
+function renderSitemapXml(origin) {
+  const urls = [
+    ...staticSitemapEntries.map((entry) => ({
+      loc: buildAbsoluteUrl(origin, entry.path),
+      changefreq: entry.changefreq,
+      priority: entry.priority,
+      lastmod: '',
+    })),
+    ...postService.getPublishedPosts().map((post) => ({
+      loc: buildAbsoluteUrl(origin, `/blog/${post.slug}`),
+      changefreq: 'monthly',
+      priority: '0.7',
+      lastmod: formatSitemapDate(post.updated_at || post.published_at || post.created_at),
+    })),
+  ];
+
+  const urlNodes = urls.map((entry) => {
+    const lastmodNode = entry.lastmod ? `    <lastmod>${escapeXml(entry.lastmod)}</lastmod>\n` : '';
+    return [
+      '  <url>',
+      `    <loc>${escapeXml(entry.loc)}</loc>`,
+      lastmodNode.trimEnd(),
+      `    <changefreq>${entry.changefreq}</changefreq>`,
+      `    <priority>${entry.priority}</priority>`,
+      '  </url>',
+    ].filter(Boolean).join('\n');
+  }).join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urlNodes,
+    '</urlset>',
+  ].join('\n');
+}
 
 if (env.trustProxy) {
   app.set('trust proxy', 1);
@@ -36,6 +86,14 @@ app.disable('x-powered-by');
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
+app.use((req, res, next) => {
+  const siteOrigin = getSiteOrigin(req, env.siteUrl);
+  res.locals.siteOrigin = siteOrigin;
+  res.locals.siteName = env.appName;
+  res.locals.currentUrl = buildAbsoluteUrl(siteOrigin, req.originalUrl || req.url || '/');
+  next();
+});
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -59,6 +117,23 @@ app.use(helmet({
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json({ limit: '1mb' }));
 app.use(methodOverride('_method'));
+
+app.get('/robots.txt', (req, res) => {
+  const siteOrigin = getSiteOrigin(req, env.siteUrl);
+
+  res.type('text/plain').send([
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    '',
+    `Sitemap: ${buildAbsoluteUrl(siteOrigin, '/sitemap.xml')}`,
+  ].join('\n'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const siteOrigin = getSiteOrigin(req, env.siteUrl);
+  res.type('application/xml').send(renderSitemapXml(siteOrigin));
+});
 
 app.use('/public', express.static(path.join(__dirname, 'public'), {
   maxAge: env.isProduction ? '7d' : 0,
@@ -92,6 +167,7 @@ const sessionStore = env.isProduction
 app.use(session({
   name: env.sessionName,
   secret: env.sessionSecret || 'dev_only_change_me_please',
+  proxy: env.trustProxy,
   resave: false,
   saveUninitialized: false,
   rolling: true,
@@ -108,6 +184,7 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.session.user || null;
   res.locals.csrfToken = null;
   res.locals.flash = req.session.flash || null;
+  res.locals.currentPath = req.path;
   req.session.flash = null;
   next();
 });
@@ -124,8 +201,9 @@ app.use((req, res) => {
   }
 
   return res.status(404).render('public/404', {
-    pageTitle: 'Stranka nenalezena | Life Harmony',
-    pageDescription: 'Pozadovana stranka nebyla nalezena.',
+    pageTitle: 'Stránka nenalezena | Life Harmony',
+    pageDescription: 'Požadovaná stránka nebyla nalezena.',
+    metaRobots: 'noindex,follow',
   });
 });
 
@@ -161,8 +239,9 @@ app.use((err, req, res, next) => {
   }
 
   return res.status(statusCode).render('public/500', {
-    pageTitle: 'Doslo k chybe | Life Harmony',
-    pageDescription: 'Omlouvame se, nastala neocekavana chyba.',
+    pageTitle: 'Došlo k chybe | Life Harmony',
+    pageDescription: 'Omlouváme se, nastala neocekávaná chyba.',
+    metaRobots: 'noindex,follow',
     errorMessage: env.isProduction ? null : err.message,
   });
 });

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: life-harmony
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: life-harmony-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://dasacernakova.cz
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DB_PATH
+        value: /var/data/app.sqlite
+      - key: SESSION_FILE_DIR
+        value: /var/data/sessions
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: UPLOAD_URL_BASE_PATH
+        value: /uploads
+      - key: SESSION_SECRET
+        generateValue: true

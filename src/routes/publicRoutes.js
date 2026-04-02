@@ -17,6 +17,8 @@ const publicLimiter = rateLimit({
 router.use(publicLimiter);
 
 router.get('/', publicController.renderHome);
+router.get('/koucink', publicController.renderCoaching);
+router.get('/feng-shui', publicController.renderFengShui);
 router.get('/blog', publicController.renderBlogList);
 router.get('/blog/:slug', slugValidationRules, publicController.renderBlogDetail);
 

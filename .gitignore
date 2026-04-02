@@ -3,5 +3,17 @@ node_modules/
 .env.*
 !.env.example
 /data.json
+/*.sqlite
+/*.sqlite-shm
+/*.sqlite-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 /sessions/
+/uploads/
 /public/uploads/
+/.render-predeploy-check/
+/.render-predeploy-check*/
+/storage/test-render/
+/tmp/
+/temp/
